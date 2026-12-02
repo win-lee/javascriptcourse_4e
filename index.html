@@ -1722,14 +1722,12 @@ const questions = [
   },
   {
     q: "Was passiert, wenn du in einer while-Schleife vergisst, die Zählvariable zu erhöhen (i++)?",
-    neu: true,
     answers: ["Die Schleife läuft genau einmal", "JavaScript überspringt die Schleife", "Es entsteht eine Endlosschleife", "Die Schleife läuft zweimal"],
     correct: 2,
     explain: "Die Bedingung bleibt für immer wahr → Endlosschleife. Im Terminal kannst du mit Strg + C abbrechen."
   },
   {
     q: "Wann endet diese Schleife?",
-    neu: true,
     code: "let weiter = \"ja\"\nwhile (weiter == \"ja\") {\n    console.log(\"Hallo\")\n    weiter = prompt(\"Nochmal? (ja/nein): \")\n}",
     answers: ["Nach 10 Durchläufen", "Sobald der Benutzer etwas anderes als \"ja\" eingibt", "Nie – sie läuft endlos", "Nach dem ersten Durchlauf"],
     correct: 1,
@@ -1796,9 +1794,9 @@ const questions = [
    Kapitel einmal aufgemacht wurde (localStorage, siehe toggleTopic).
    Neue Quiz-Fragen markierst du mit  neu: true  – sie erscheinen
    dann im Modus "Nur die neuen Fragen".
-   Aktuell neu: die Wiederholungs-Kapitel while ('thema9', 'thema10'), die Array-Kapitel 11–14 und die neuen UE-08/UE-09.
+   Aktuell neu: die Array-Kapitel 11–14 und die neuen UE-08/UE-09.
    ================================================================ */
-const NEUE_THEMEN = ['thema9', 'thema10', 'thema11', 'thema12', 'thema13', 'thema14', 'ue_arrays_grundlagen', 'ue_woerterbuch'];
+const NEUE_THEMEN = ['thema11', 'thema12', 'thema13', 'thema14', 'ue_arrays_grundlagen', 'ue_woerterbuch'];
 
 let quizPool = questions;
 let current = 0;

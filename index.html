@@ -224,7 +224,7 @@
     <h1>Hallo <span>JavaScript-Entwickler:in</span>! 👋</h1>
     <p>Hier lernst du Schritt für Schritt, wie du mit JavaScript eigene Programme schreibst –
        geschrieben in VS Code, gestartet mit Code Runner. Klicke auf ein Thema, um loszulegen!</p>
-    <span class="badge">💻 VS Code + Code Runner &nbsp;•&nbsp; Unterrichtsdateien 01–10</span>
+    <span class="badge">💻 VS Code + Code Runner &nbsp;•&nbsp; Unterrichtsdateien 01–14</span>
   </div>
 </header>
 
@@ -236,7 +236,7 @@
     in Dateien wie <code>01_hello.js</code> und startest ihn mit der Erweiterung
     <strong>Code Runner</strong> (▶-Button oben rechts oder Rechtsklick → „Run Code“).
     Die Themen hier folgen genau unseren Unterrichtsdateien
-    <code>01_hello.js</code> bis <code>10_while-mit-frage.js</code> – schau sie dir parallel an!
+    <code>01_hello.js</code> bis <code>14_arrays-durchsuchen.js</code> – schau sie dir parallel an!
   </p>
 
   <!-- ============ THEMA 1: 01_hello.js ============ -->
@@ -743,9 +743,252 @@ Willst du noch mal starten? (ja/nein): nein</span></pre>
     </div>
   </section>
 
+  <!-- ============ THEMA11 ============ -->
+  <section class="topic" id="thema11">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">11</span>
+      Arrays: viele Werte in einer Variable
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p>Bis jetzt konnte jede Variable <strong>genau einen Wert</strong> speichern. Jetzt kommen Arrays dazu – Variablen, die <strong>viele Werte gleichzeitig</strong> halten können. Damit werden deine Programme richtig mächtig: Klassenlisten, Einkäufe, Highscores …</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 11_arrays.js</div>
+<pre><span class="cmt">// 11_arrays.js</span>
+
+<span class="cmt">// Arrays sind Variablen die viele Werte speichern können</span>
+<span class="kw">let</span> namen = [<span class="str">"Leon"</span>, <span class="str">"Michael"</span>, <span class="str">"Isabella"</span>]
+<span class="fn">console.log</span>(namen)
+
+<span class="cmt">// Einzelne Elemente ansprechen mit Index (=Nummerierung)</span>
+<span class="cmt">// ACHTUNG: fängt bei 0 an zu zählen</span>
+<span class="fn">console.log</span>(namen[<span class="num">1</span>])
+
+<span class="cmt">// Neue Elemente in ein Array einfügen .push()</span>
+namen<span class="fn">.push</span>(<span class="str">"Marius"</span>)
+namen<span class="fn">.push</span>(<span class="str">"Daniel"</span>, <span class="str">"Jannis"</span>)
+
+<span class="cmt">// Array-Element löschen mit .splice(Index, Anzahl)</span>
+namen<span class="fn">.splice</span>(<span class="num">0</span>, <span class="num">3</span>)
+
+<span class="fn">console.log</span>(namen)
+
+<span class="cmt">// Anzahl der Elemente ermitteln mit .length</span>
+<span class="fn">console.log</span>(namen<span class="fn">.length</span>)
+
+<span class="cmt">// Elemente einzeln ausgeben</span>
+<span class="kw">for</span> (i=<span class="num">0</span>;i&lt;namen<span class="fn">.length</span>;i++) {
+    <span class="fn">console.log</span>(namen[i] + <span class="str">" ist in der Klasse"</span>)
+}</pre>
+      </div>
+
+
+      <div class="code-window">
+        <div class="code-title terminal"><span class="dots"><i></i><i></i><i></i></span> 💻 Terminal – 11_arrays.js</div>
+<pre><span class="out">[ 'Leon', 'Michael', 'Isabella' ]
+Michael
+[ 'Daniel', 'Jannis' ]
+2
+Daniel ist in der Klasse
+Jannis ist in der Klasse</span></pre>
+      </div>
+
+      <h3>🔍 Was du hier lernst</h3>
+      <ul>
+        <li><strong>Array erstellen:</strong> <code>let namen = ["Leon", "Michael", "Isabella"]</code> – viele Werte in eckigen Klammern, getrennt durch Kommas</li>
+        <li><strong>Index:</strong> <code>namen[1]</code> greift auf das <strong>zweite</strong> Element zu – das Zählen beginnt bei <strong>0</strong>!</li>
+        <li><strong>Anhängen:</strong> <code>.push()</code> fügt neue Elemente am Ende an – auch mehrere auf einmal</li>
+        <li><strong>Löschen:</strong> <code>.splice(Index, Anzahl)</code> löscht ab der Position – hier 3 Elemente ab Index 0</li>
+        <li><strong>Anzahl:</strong> <code>.length</code> liefert die Zahl der Elemente – perfekt als Abbruchbedingung für die for-Schleife!</li>
+      </ul>
+
+      <div class="merke"><b>Merke dir:</b> Der <b>Index beginnt bei 0</b>: <code>namen[0]</code> ist das erste Element, <code>namen[1]</code> das zweite! Und in der Schleife läuft <code>i</code> von 0 bis <code>namen.length - 1</code> – deshalb <code>i&lt;namen.length</code> (ohne =).</div>
+
+      <div class="aufgabe"><b>✏️ Deine Aufgabe:</b> Erstelle dein eigenes Array mit den Namen von fünf Personen aus deiner Umgebung und gib jede Person mit einer for-Schleife in einem schönen Satz aus.</div>
+    </div>
+  </section>
+
+  <!-- ============ THEMA12 ============ -->
+  <section class="topic" id="thema12">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">12</span>
+      Arrays befüllen: Eingaben mit while
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p>Am stärksten werden Arrays, wenn der <strong>Benutzer sie füllt</strong>: Solange etwas eingegeben wird, landet es per <code>.push()</code> im Array – eine leere Eingabe beendet die Schleife. Das ist das while-Muster aus Lektion 10, jetzt mit Datensammlung!</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 12_arrays-input.js</div>
+<pre><span class="cmt">// 12_arrays-input.js</span>
+<span class="kw">const</span> <span class="fn">prompt</span> = <span class="fn">require</span>(<span class="str">"prompt-sync"</span>)()
+
+<span class="cmt">// Am Anfang: ein leeres Array erzeugen</span>
+<span class="kw">let</span> lieblingsessen = []
+<span class="kw">let</span> eingabe <span class="cmt">// Variable ohne Wert erzeugen</span>
+
+<span class="kw">while</span> (eingabe != <span class="str">""</span>) {
+    eingabe = <span class="fn">prompt</span>(<span class="str">"Was isst du gerne: "</span>)
+    <span class="kw">if</span> (eingabe != <span class="str">""</span>) { <span class="cmt">// nur wenn die Eingabe nicht leer ist</span>
+        lieblingsessen<span class="fn">.push</span>(eingabe)
+    }
+}
+
+<span class="fn">console.log</span>(lieblingsessen)</pre>
+      </div>
+
+
+      <div class="code-window">
+        <div class="code-title terminal"><span class="dots"><i></i><i></i><i></i></span> 💻 Terminal – 12_arrays-input.js</div>
+<pre><span class="out">Was isst du gerne: Pizza
+Was isst du gerne: Pasta
+Was isst du gerne: Döner
+Was isst du gerne: 
+[ 'Pizza', 'Pasta', 'Döner' ]</span></pre>
+      </div>
+
+      <h3>🔍 Was du hier lernst</h3>
+      <ul>
+        <li><strong>Leeres Array:</strong> <code>let lieblingsessen = []</code> – erst mal ein leeres Regal bauen</li>
+        <li><code>let eingabe</code> <strong>ohne Wert</strong> erzeugen – die Variable existiert schon, hat aber noch keinen Wert (undefined)</li>
+        <li>Die <strong>while-Schleife</strong> läuft, solange die Eingabe <strong>nicht leer</strong> ist – die leere Eingabe ist das Ende-Signal (wie „Nochmal?“ in Lektion 10)</li>
+        <li>Das <code>if</code> <strong>innerhalb</strong> der Schleife verhindert, dass die leere Abschluss-Eingabe selbst im Array landet</li>
+      </ul>
+
+      <div class="merke"><b>Merke dir:</b> Das Eingabe-Muster lautet: <b>leeres Array → while-Schleife mit Eingabe → push (falls nicht leer) → weiter</b>. Genau so baust du unten das <strong>Wörterbuch</strong> in UE-09!</div>
+
+      <div class="aufgabe"><b>✏️ Deine Aufgabe:</b> Ändere das Programm: Es soll außerdem ausgeben, wie viele Einträge gesammelt wurden (Tipp: <code>.length</code>).</div>
+    </div>
+  </section>
+
+  <!-- ============ THEMA13 ============ -->
+  <section class="topic" id="thema13">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">13</span>
+      Arrays sortieren: .sort()
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p>Listen will man fast immer <strong>sortiert</strong> sehen: Namen alphabetisch, Zahlen der Größe nach. Dafür gibt es <code>.sort()</code> – bei Zahlen mit einer Überraschung.</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 13_arrays-sortieren.js</div>
+<pre><span class="cmt">// 13_arrays-sortieren.js</span>
+
+<span class="kw">let</span> autos = [<span class="str">"Dacia"</span>, <span class="str">"Opel"</span>, <span class="str">"Mazda"</span>, <span class="str">"Bentley"</span>, <span class="str">"Lada"</span>]
+<span class="kw">let</span> zahlen = [<span class="num">8</span>, <span class="num">12</span>, <span class="num">67</span>, <span class="num">6</span>, <span class="num">1</span>, <span class="num">19</span>, <span class="num">1312</span>]
+
+<span class="cmt">// Array-Elemente sortieren .sort()</span>
+autos<span class="fn">.sort</span>()
+<span class="fn">console.log</span>(autos)
+
+<span class="cmt">// Bei Zahlen (numerisch sortieren): Vergleichsfunktion</span>
+zahlen<span class="fn">.sort</span>( (a,b)=&gt;a-b )
+<span class="fn">console.log</span>(zahlen)
+
+zahlen<span class="fn">.sort</span>( (a,b)=&gt;b-a ) <span class="cmt">// &lt;- absteigend sortieren</span>
+<span class="fn">console.log</span>(zahlen)</pre>
+      </div>
+
+
+      <div class="code-window">
+        <div class="code-title terminal"><span class="dots"><i></i><i></i><i></i></span> 💻 Terminal – 13_arrays-sortieren.js</div>
+<pre><span class="out">[ 'Bentley', 'Dacia', 'Lada', 'Mazda', 'Opel' ]
+[ 1, 6, 8, 12, 19, 67, 1312 ]
+[ 1312, 67, 19, 12, 8, 6, 1 ]</span></pre>
+      </div>
+
+      <h3>🔍 Was du hier lernst</h3>
+      <ul>
+        <li><strong>Alphabetisch:</strong> <code>autos.sort()</code> sortiert Strings von A bis Z – ohne Parameter, direkt fertig</li>
+        <li><strong>Numerisch aufsteigend:</strong> <code>zahlen.sort( (a,b)=>a-b )</code> – die Vergleichsfunktion liefert negativ, wenn a vor b gehört</li>
+        <li><strong>Numerisch absteigend:</strong> einfach <code>b-a</code> – die Reihenfolge der Subtraktion umdrehen</li>
+      </ul>
+
+      <div class="achtung"><b>Achtung:</b> <code>zahlen.sort()</code> <strong>ohne Vergleichsfunktion</strong> sortiert Zahlen als wären es Texte: 1312 käme <em>vor</em> 19 (weil „1“ vor „9“ kommt)! Bei Zahlen <strong>immer</strong> die Vergleichsfunktion schreiben.</div>
+
+      <div class="aufgabe"><b>✏️ Deine Aufgabe:</b> Baue ein Array mit deinen Lieblingsfilmen (mindestens 6) und gib es alphabetisch sortiert aus – aufsteigend und absteigend.</div>
+    </div>
+  </section>
+
+  <!-- ============ THEMA14 ============ -->
+  <section class="topic" id="thema14">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">14</span>
+      Arrays durchsuchen: .includes() &amp; .indexOf()
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p>Finde sich ein Film im Archiv? Dafür fragt man ein Array mit <code>.includes()</code> und <code>.indexOf()</code> ab – die Basis jeder Suchfunktion, von der Playlist bis zur Datenbank.</p>
+
+
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> 14_arrays-durchsuchen.js</div>
+<pre><span class="cmt">// 14_arrays-durchsuchen.js</span>
+
+<span class="kw">const</span> <span class="fn">prompt</span> = <span class="fn">require</span>(<span class="str">"prompt-sync"</span>)()
+<span class="kw">let</span> filme = [
+    <span class="str">"Titanic"</span>,
+    <span class="str">"Inception"</span>,
+    <span class="str">"Matrix"</span>,
+    <span class="str">"Gladiator"</span>,
+    <span class="str">"Avatar"</span>,
+    <span class="str">"Rocky"</span>,
+    <span class="str">"Jaws"</span>,
+    <span class="str">"Coco"</span>,
+    <span class="str">"Up"</span>,
+    <span class="str">"Alien"</span>,
+    <span class="str">"Grease"</span>,
+    <span class="str">"Ghostbusters"</span>,
+    <span class="str">"Batman"</span>,
+    <span class="str">"Twister"</span>,
+    <span class="str">"Casablanca"</span>
+]
+
+<span class="kw">let</span> suche = <span class="fn">prompt</span>(<span class="str">"Film suchen: "</span>)
+
+<span class="cmt">// im Array suchen mit .includes()</span>
+<span class="kw">if</span> (filme<span class="fn">.includes</span>(suche)) {
+    <span class="fn">console.log</span>(suche+<span class="str">" ist im Array enthalten."</span>)
+}
+<span class="kw">else</span> {
+    <span class="fn">console.log</span>(<span class="str">"Nicht gefunden."</span>)
+}
+
+<span class="cmt">// die Position im Array finden mit .indexOf()</span>
+<span class="cmt">// gibt -1 wenn es nicht gefunden wird</span>
+<span class="kw">let</span> position = filme<span class="fn">.indexOf</span>(suche)
+<span class="fn">console.log</span>(<span class="str">"Index: "</span>+position)</pre>
+      </div>
+
+
+      <div class="code-window">
+        <div class="code-title terminal"><span class="dots"><i></i><i></i><i></i></span> 💻 Terminal – 14_arrays-durchsuchen.js</div>
+<pre><span class="out">Film suchen: Matrix
+Matrix ist im Array enthalten.
+Index: 2</span></pre>
+      </div>
+
+      <h3>🔍 Was du hier lernst</h3>
+      <ul>
+        <li><strong>Gibt es das?</strong> <code>filme.includes(suche)</code> liefert <code>true</code> oder <code>false</code> – perfekt für if/else</li>
+        <li><strong>Wo ist das?</strong> <code>filme.indexOf(suche)</code> liefert die <strong>Position im Array</strong> – und <code>-1</code>, wenn es nicht gefunden wurde</li>
+        <li>Das Film-Array steht <strong>über mehrere Zeilen</strong> verteilt im Code – das ist erlaubt und bei langen Listen üblich</li>
+      </ul>
+
+      <div class="merke"><b>Merke dir:</b> Auch hier gilt: der Index beginnt bei 0! „Matrix“ ist das <strong>dritte</strong> Element, hat aber den Index <b>2</b>. Und: <code>indexOf()</code> sagt dir die Position <em>im Array</em> – ob jemand „das wievielte Wort“ möchte, lernst du in UE-09 zu lösen ;)</div>
+
+      <div class="aufgabe"><b>✏️ Deine Aufgabe:</b> Füge dem Programm hinzu: Wird der Film <strong>nicht</strong> gefunden, soll eine freundliche Meldung erscheinen („Leider nicht im Archiv“) – und der Index <code>-1</code> soll <em>nicht</em> mit ausgegeben werden.</div>
+    </div>
+  </section>
+
   <!-- ============ SPICKZETTEL ============ -->
   <h2 class="section-title">📋 JavaScript-Spickzettel</h2>
-  <p class="section-sub">Die wichtigsten Befehle aus den Lektionen 01–10 – zum Lernen und Nachschlagen.</p>
+  <p class="section-sub">Die wichtigsten Befehle aus den Lektionen 01–14 – zum Lernen und Nachschlagen.</p>
 
   <table class="cheat-table">
     <tr><th>Syntax</th><th>Bedeutung</th></tr>
@@ -766,6 +1009,13 @@ Willst du noch mal starten? (ja/nein): nein</span></pre>
     <tr><td><code>Math.floor(Math.random()*10)+1</code></td><td>Zufallszahl von 1 bis 10 (Muster!)</td></tr>
     <tr><td><code>for (i=1; i&lt;=10; i++)</code></td><td>Schleife: Start; Abbruchbedingung; Schrittweite</td></tr>
     <tr><td><code>while (Bedingung)</code></td><td>Solange-Schleife – i++ nicht im Körper vergessen!</td></tr>
+    <tr><td><code>let a = ["A", "B", "C"]</code></td><td>Array: viele Werte in einer Variable</td></tr>
+    <tr><td><code>a[0]</code></td><td>Element ansprechen – Index beginnt bei 0!</td></tr>
+    <tr><td><code>a.push(x)</code></td><td>Element(e) am Ende anhängen</td></tr>
+    <tr><td><code>a.splice(i, n)</code></td><td>Ab Index i n Elemente löschen</td></tr>
+    <tr><td><code>a.length</code></td><td>Anzahl der Elemente (Schleifen-Grenze!)</td></tr>
+    <tr><td><code>a.sort()</code></td><td>Alphabetisch sortieren – Zahlen: sort((a,b)=&gt;a-b)</td></tr>
+    <tr><td><code>a.includes(x) / a.indexOf(x)</code></td><td>Suchen: true/false bzw. Position (-1 = nicht gefunden)</td></tr>
   </table>
 
   <!-- ============ ÜBUNGSAUFGABEN ============ -->
@@ -1183,14 +1433,155 @@ Korrektes Ergebnis: 8                Korrektes Ergebnis: 22</span></pre>
     </div>
   </section>
 
+  <!-- UE-08 Arrays Grundlagen -->
+  <section class="topic" id="ue_arrays_grundlagen">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">UE8</span>
+      JS-UE-08: Arrays – Grundlagen
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p><strong>UE-08: Arrays – Grundlagen.</strong> Drei Aufgaben aus dem Unterricht – probiere jede erst selbst!</p>
+
+      <p><strong>Aufgabe 1 (ausgeben.js):</strong> Definiere ein Array, welches fünf festgelegte Zahlen enthält. Anschließend sollen alle Elemente untereinander ausgegeben werden.</p>
+
+      <p><strong>Aufgabe 2 (einlesen_ausgeben.js):</strong> Schreibe ein Programm, welches eine beliebige Menge von Zahlen vom Benutzer einliest und diese im Anschluss wieder nacheinander ausgibt. Speichere die Zahlen während der Eingabe in einem Array ab.</p>
+
+      <p><strong>Aufgabe 3 (durchschnitt.js):</strong> Wie Aufgabe 2 – aber am Ende wird der <strong>Durchschnitt</strong> (arithmetisches Mittel) aller Zahlen berechnet und ausgegeben.</p>
+
+      <div class="merke"><b>Merke dir:</b> Du brauchst alles aus <b>Lektion 11</b> (Arrays, <code>.push()</code>, <code>.length</code>, Schleife) und <b>Lektion 12</b> (Eingaben in ein Array sammeln). Für Aufgabe 3: erst alle Zahlen <strong>addieren</strong>, dann durch <code>.length</code> teilen – und schön runden mit <code>.toFixed(2)</code> (Lektion 6).</div>
+      <button class="solution-btn" onclick="toggleSolution(this)">💡 Lösungen anzeigen</button>
+      <div class="solution">
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> ausgeben.js – Kernidee</div>
+<pre><span class="kw">let</span> zahlen = [<span class="num">4</span>, <span class="num">8</span>, <span class="num">15</span>, <span class="num">16</span>, <span class="num">23</span>]
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; zahlen<span class="fn">.length</span>; i++) {
+    <span class="fn">console.log</span>(zahlen[i])
+}</pre>
+      </div>
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> einlesen_ausgeben.js – Kernidee</div>
+<pre><span class="kw">const</span> <span class="fn">prompt</span> = <span class="fn">require</span>(<span class="str">"prompt-sync"</span>)()
+
+<span class="kw">let</span> zahlen = []
+<span class="kw">let</span> eingabe = <span class="fn">prompt</span>(<span class="str">"Zahl (leer = Ende): "</span>)
+<span class="kw">while</span> (eingabe != <span class="str">""</span>) {
+    zahlen<span class="fn">.push</span>(<span class="fn">Number</span>(eingabe))
+    eingabe = <span class="fn">prompt</span>(<span class="str">"Zahl (leer = Ende): "</span>)
+}
+
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; zahlen<span class="fn">.length</span>; i++) {
+    <span class="fn">console.log</span>(zahlen[i])
+}</pre>
+      </div>
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> durchschnitt.js – Kernidee</div>
+<pre><span class="kw">const</span> <span class="fn">prompt</span> = <span class="fn">require</span>(<span class="str">"prompt-sync"</span>)()
+
+<span class="kw">let</span> zahlen = []
+<span class="kw">let</span> eingabe = <span class="fn">prompt</span>(<span class="str">"Zahl (leer = Ende): "</span>)
+<span class="kw">while</span> (eingabe != <span class="str">""</span>) {
+    zahlen<span class="fn">.push</span>(<span class="fn">Number</span>(eingabe))
+    eingabe = <span class="fn">prompt</span>(<span class="str">"Zahl (leer = Ende): "</span>)
+}
+
+<span class="kw">let</span> summe = <span class="num">0</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; zahlen<span class="fn">.length</span>; i++) {
+    summe = summe + zahlen[i]
+}
+<span class="fn">console.log</span>(<span class="str">"Durchschnitt: "</span> + (summe / zahlen<span class="fn">.length</span>)<span class="fn">.toFixed</span>(<span class="num">2</span>))</pre>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UE-09 Woerterbuch -->
+  <section class="topic" id="ue_woerterbuch">
+    <button class="topic-btn" onclick="toggleTopic(this)">
+      <span class="topic-num">UE9</span>
+      JS-UE-09: Wörterbuch mit Arrays
+      <span class="arrow">▼</span>
+    </button>
+    <div class="topic-body">
+      <p><strong>UE-09: Wörterbuch (woerterbuch.js).</strong> Ein Programm, das Wörter sammelt, sortiert und durchsucht – das Grusel-Ende ist das bekannte Eingabe-Muster mit „STOP“ als Abbruchsignal.</p>
+
+      <h3>🔍 Die 5 Schritte laut Angabe</h3>
+      <ul>
+        <li><strong>1.</strong> Erstelle ein leeres Array zum Speichern von Wörtern</li>
+        <li><strong>2.</strong> Der Benutzer gibt eine beliebige Anzahl Wörter ein – die Eingabe endet, wenn das Wort <code>STOP</code> eingegeben wird</li>
+        <li><strong>3.</strong> Gib aus, wie viele Wörter gespeichert wurden (denk an <code>.length</code>)</li>
+        <li><strong>4.</strong> Gib das Wörterbuch alphabetisch sortiert aus (denk an <code>.sort()</code>)</li>
+        <li><strong>5.</strong> Suchfunktion: Gesucht wird ein Wort – ist es enthalten, soll ausgegeben werden, das <strong>wievielte</strong> Wort es ist. Achtung: beim ersten Wort beginnt man mit „1. Wort“, nicht mit dem Index! (denk an <code>.includes()</code> und <code>.indexOf()</code>)</li>
+      </ul>
+
+      <p><strong>Bonus:</strong> 6. Verhindere doppelte Einträge. 7. Speichere alles in Kleinbuchstaben für eine einheitliche Suche – dafür gibt es <code>.toLowerCase()</code>.</p>
+
+
+      <div class="code-window">
+        <div class="code-title terminal"><span class="dots"><i></i><i></i><i></i></span> 💻 Beispielausgabe laut Angabe</div>
+<pre><span class="out">Gib ein Wort ein: Apfel
+Gib ein Wort ein: Banane
+Gib ein Wort ein: STOP
+
+Das Wörterbuch enthält 2 Wörter.
+Sortiert: [ 'Apfel', 'Banane' ]
+
+Wonach suchst du? Banane
+Banane ist im Wörterbuch enthalten!
+Es ist das 2. Wort im Wörterbuch.</span></pre>
+      </div>
+
+      <div class="merke"><b>Merke dir:</b> Alle Zutaten kennst du schon: Eingabe-Schleife wie in <b>Lektion 12</b>, <code>.length</code>, <code>.sort()</code>, <code>.includes()</code> und <code>.indexOf()</code> aus <b>Lektion 13/14</b>. Der einzige Kniff: <code>indexOf()</code> liefert den <b>Index ab 0</b> – für „das wievielte Wort“ musst du <strong>+1</strong> rechnen!</div>
+      <button class="solution-btn" onclick="toggleSolution(this)">💡 Lösung anzeigen</button>
+      <div class="solution">
+      <div class="code-window">
+        <div class="code-title"><span class="dots"><i></i><i></i><i></i></span> woerterbuch.js – komplette Lösung (inkl. Bonus)</div>
+<pre><span class="kw">const</span> <span class="fn">prompt</span> = <span class="fn">require</span>(<span class="str">"prompt-sync"</span>)()
+
+<span class="cmt">// 1. leeres Array zum Speichern der Woerter</span>
+<span class="kw">let</span> woerterbuch = []
+
+<span class="cmt">// 2. Woerter eingeben, bis "STOP" kommt</span>
+<span class="kw">let</span> wort = <span class="fn">prompt</span>(<span class="str">"Gib ein Wort ein: "</span>)
+<span class="kw">while</span> (wort != <span class="str">"STOP"</span>) {
+    <span class="cmt">// Bonus 6 + 7: keine doppelten Eintraege, einheitlich klein</span>
+    <span class="kw">if</span> ( !woerterbuch<span class="fn">.includes</span>(wort<span class="fn">.toLowerCase</span>()) ) {
+        woerterbuch<span class="fn">.push</span>(wort<span class="fn">.toLowerCase</span>())
+    }
+    wort = <span class="fn">prompt</span>(<span class="str">"Gib ein Wort ein: "</span>)
+}
+
+<span class="cmt">// 3. Anzahl ausgeben (.length)</span>
+<span class="fn">console.log</span>(<span class="str">"Das Woerterbuch enthaelt "</span> + woerterbuch<span class="fn">.length</span> + <span class="str">" Woerter."</span>)
+
+<span class="cmt">// 4. alphabetisch sortiert ausgeben (.sort)</span>
+woerterbuch<span class="fn">.sort</span>()
+<span class="fn">console.log</span>(<span class="str">"Sortiert: "</span> + woerterbuch)
+
+<span class="cmt">// 5. Suchfunktion (.includes + .indexOf)</span>
+<span class="kw">let</span> suche = <span class="fn">prompt</span>(<span class="str">"Wonach suchst du? "</span>)
+<span class="kw">if</span> ( woerterbuch<span class="fn">.includes</span>(suche) ) {
+    <span class="fn">console.log</span>(suche + <span class="str">" ist im Woerterbuch enthalten!"</span>)
+    <span class="cmt">// Index beginnt bei 0 -&gt; fuer "das wievielte Wort" +1</span>
+    <span class="fn">console.log</span>(<span class="str">"Es ist das "</span> + (woerterbuch<span class="fn">.indexOf</span>(suche) + <span class="num">1</span>) + <span class="str">". Wort im Woerterbuch."</span>)
+}
+<span class="kw">else</span> {
+    <span class="fn">console.log</span>(suche + <span class="str">" ist NICHT im Woerterbuch."</span>)
+}</pre>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ============ QUIZ ============ -->
   <h2 class="section-title">🧠 Quiz: Bist du bereit?</h2>
-  <p class="section-sub">14 Fragen zu den Lektionen 01–10. Überlege gut – du kannst jede Frage nur einmal beantworten!</p>
+  <p class="section-sub">20 Fragen zu den Lektionen 01–14. Überlege gut – du kannst jede Frage nur einmal beantworten!</p>
 
   <div class="quiz-card" id="quiz">
     <div class="quiz-progress"><div class="bar" id="quizBar"></div></div>
     <div class="quiz-meta">
-      <span id="quizCount">Frage 1 von 14</span>
+      <span id="quizCount">Frage 1 von 20</span>
       <span>Punkte: <b id="quizScore">0</b></span>
     </div>
 
@@ -1216,7 +1607,7 @@ Korrektes Ergebnis: 8                Korrektes Ergebnis: 22</span></pre>
     <div class="quiz-result" id="quizResult">
       <div class="emoji" id="resultEmoji">🎉</div>
       <h3 id="resultTitle">Quiz geschafft!</h3>
-      <div class="score" id="resultScore">0 / 14</div>
+      <div class="score" id="resultScore">0 / 20</div>
       <p id="resultText"></p>
       <button class="quiz-restart" onclick="restartQuiz()">🔄 Nochmal versuchen</button>
     </div>
@@ -1331,12 +1722,14 @@ const questions = [
   },
   {
     q: "Was passiert, wenn du in einer while-Schleife vergisst, die Zählvariable zu erhöhen (i++)?",
+    neu: true,
     answers: ["Die Schleife läuft genau einmal", "JavaScript überspringt die Schleife", "Es entsteht eine Endlosschleife", "Die Schleife läuft zweimal"],
     correct: 2,
     explain: "Die Bedingung bleibt für immer wahr → Endlosschleife. Im Terminal kannst du mit Strg + C abbrechen."
   },
   {
     q: "Wann endet diese Schleife?",
+    neu: true,
     code: "let weiter = \"ja\"\nwhile (weiter == \"ja\") {\n    console.log(\"Hallo\")\n    weiter = prompt(\"Nochmal? (ja/nein): \")\n}",
     answers: ["Nach 10 Durchläufen", "Sobald der Benutzer etwas anderes als \"ja\" eingibt", "Nie – sie läuft endlos", "Nach dem ersten Durchlauf"],
     correct: 1,
@@ -1347,6 +1740,50 @@ const questions = [
     answers: ["Nichts, prompt gehört zu JavaScript", "Node.js neu installieren", "npm install prompt-sync im Projektordner", "VS Code neu starten"],
     correct: 2,
     explain: "prompt-sync ist eine externe Bibliothek: einmal pro Projekt mit npm install prompt-sync installieren – dann klappt const prompt = require(\"prompt-sync\")()."
+  }
+  ,
+  {
+    q: "Wie greifst du auf das ZWEITE Element des Arrays namen zu?",
+    code: "let namen = [\"Leon\", \"Michael\", \"Isabella\"]",
+    neu: true,
+    answers: ["namen[2]", "namen[1]", "namen[0]", "namen(1)"],
+    correct: 1,
+    explain: "Der Index beginnt bei 0: namen[0] ist Leon, namen[1] Michael \u2013 das zweite Element hat den Index 1!"
+  },
+  {
+    q: "Was macht namen.push(\"Marius\")?",
+    neu: true,
+    answers: ["Es ersetzt das letzte Element", "Es f\u00fcgt Marius am Anfang ein", "Es h\u00e4ngt Marius ans Ende des Arrays an", "Es sortiert das Array neu"],
+    correct: 2,
+    explain: ".push() h\u00e4ngt neue Elemente ans Ende \u2013 sogar mehrere auf einmal: namen.push(\"Daniel\", \"Jannis\")."
+  },
+  {
+    q: "Was liefert namen.length?",
+    neu: true,
+    answers: ["Den letzten Index", "Die Speichergr\u00f6\u00dfe", "Immer die Zahl 3", "Die Anzahl der Elemente im Array"],
+    correct: 3,
+    explain: ".length z\u00e4hlt die Elemente \u2013 perfekt als Schleifen-Grenze: for (i=0; i<namen.length; i++)."
+  },
+  {
+    q: "Warum braucht zahlen.sort( (a,b)=>a-b ) die Vergleichsfunktion?",
+    neu: true,
+    answers: ["Weil sort() Zahlen sonst wie Texte sortiert (1312 vor 19)", "Weil sort() sonst eine Fehlermeldung wirft", "Die Funktion sortiert heimlich absteigend", "Sie ist rein optional und macht nie einen Unterschied"],
+    correct: 0,
+    explain: "sort() vergleicht standardm\u00e4\u00dfig Zeichen f\u00fcr Zeichen: \u201e1312\u201c beginnt mit \u201e1\u201c und k\u00e4me vor \u201e19\u201c. Mit (a,b)=>a-b wird numerisch sortiert \u2013 b-a ergibt die absteigende Reihenfolge."
+  },
+  {
+    q: "Was liefert filme.indexOf(\"Rocky\"), wenn Rocky an f\u00fcnfter Stelle im Array steht (Index 4)?",
+    neu: true,
+    answers: ["5", "true", "4", "-1"],
+    correct: 2,
+    explain: "indexOf() liefert den Index der Fundstelle \u2013 Rocky ist das f\u00fcnfte Element, hat also den Index 4. Nicht gefunden? Dann kommt -1."
+  },
+  {
+    q: "Was macht namen.splice(0, 3)?",
+    neu: true,
+    answers: ["Es f\u00fcgt 3 neue Elemente am Anfang ein", "Es sortiert die ersten 3 Elemente", "Es ersetzt das ganze Array durch 3 Elemente", "Es l\u00f6scht ab Index 0 drei Elemente aus dem Array"],
+    correct: 3,
+    explain: "splice(Index, Anzahl) l\u00f6scht ab der Position die angegebene Anzahl Elemente \u2013 hier die ersten drei. Danach r\u00fccken die restlichen nach."
   }
 ];
 
@@ -1359,9 +1796,9 @@ const questions = [
    Kapitel einmal aufgemacht wurde (localStorage, siehe toggleTopic).
    Neue Quiz-Fragen markierst du mit  neu: true  – sie erscheinen
    dann im Modus "Nur die neuen Fragen".
-   Aktuell neu: (nichts – Liste ist leer, System ist aber aktiv)
+   Aktuell neu: die Wiederholungs-Kapitel while ('thema9', 'thema10'), die Array-Kapitel 11–14 und die neuen UE-08/UE-09.
    ================================================================ */
-const NEUE_THEMEN = [];
+const NEUE_THEMEN = ['thema9', 'thema10', 'thema11', 'thema12', 'thema13', 'thema14', 'ue_arrays_grundlagen', 'ue_woerterbuch'];
 
 let quizPool = questions;
 let current = 0;
@@ -1444,7 +1881,7 @@ function showResult() {
   document.getElementById('resultScore').textContent = score + ' / ' + quizPool.length;
   const ratio = score / quizPool.length;
   let emoji, title, text;
-  if (ratio === 1) { emoji = '🏆'; title = 'Perfekt!'; text = 'Du kennst die Lektionen 01–10 in und auswendig. Bereit für das nächste Projekt!'; }
+  if (ratio === 1) { emoji = '🏆'; title = 'Perfekt!'; text = 'Du kennst die Lektionen 01–14 in und auswendig. Bereit für das nächste Projekt!'; }
   else if (ratio >= 0.7) { emoji = '🎉'; title = 'Super gemacht!'; text = 'Du hast die Grundlagen drauf. Schau dir noch einmal die Themen an, bei denen du unsicher warst.'; }
   else if (ratio >= 0.4) { emoji = '💪'; title = 'Guter Anfang!'; text = 'Wiederhole die Themen und versuche es noch einmal – Übung macht den Meister.'; }
   else { emoji = '📚'; title = 'Nochmal üben!'; text = 'Klappe die Themen oben noch einmal auf und arbeite die Code-Beispiele selbst nach. Dann klappt es beim nächsten Mal!'; }
